@@ -1,0 +1,53 @@
+{
+  "version": "0.3.2",
+  "passed": true,
+  "godot": "4.7.2",
+  "host": "macOS",
+  "project_setting": "application/config/icon",
+  "priority": [
+    "explicit exporter App Icon",
+    "project icon",
+    "built-in default when neither is set"
+  ],
+  "checks": [
+    "project SVG rasterization",
+    "explicit PNG priority",
+    "project setting changes without restart",
+    "UID resolution and invalid UID rejection",
+    "missing icon error",
+    "iOS sandbox path validation",
+    "built-in fallback",
+    "saved automatic mode preserved",
+    "454 desktop/mobile UI checks",
+    "48 swipe input checks"
+  ],
+  "runtime_zip_unchanged": true,
+  "runtime_zip_sha256": "c1ada20f674395192d804d16bc3e088837caabe185d93067b6f4c7dc590b11d1",
+  "exports": [
+    {
+      "ipa": "Hello & _2D_-1.2.3-7-unsigned.ipa",
+      "icon_source": "project settings",
+      "icon_rgb_hex": "e17c24",
+      "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec"
+    },
+    {
+      "ipa": "Orbit 3D-1.2.3-7-unsigned.ipa",
+      "icon_source": "exporter override",
+      "icon_rgb_hex": "288cd2",
+      "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec"
+    },
+    {
+      "ipa": "Hello & _2D_-1.2.3-7-unsigned.ipa",
+      "icon_source": "project settings",
+      "icon_rgb_hex": "e17c24",
+      "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec"
+    },
+    {
+      "ipa": "Orbit 3D-1.2.3-7-unsigned.ipa",
+      "icon_source": "exporter override",
+      "icon_rgb_hex": "288cd2",
+      "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec"
+    }
+  ],
+  "physical_xogot_test": "not performed for this revision"
+}

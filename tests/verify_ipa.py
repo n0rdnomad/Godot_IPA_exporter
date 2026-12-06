@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent stdlib verification: no Apple tools used, no addon code imported."""
-import hashlib, json, pathlib, plistlib, stat, struct, zipfile, sys
+import hashlib, json, pathlib, plistlib, stat, struct, zipfile, sys, zlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def macho(data):
  magic,cpu,subtype,kind,ncmds,sizeofcmds,flags,reserved=struct.unpack_from('<8I',data)
@@ -65,6 +65,16 @@ def main():
    icon=z.read(prefix+'Icon60@3x.png')
    assert icon[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack_from('>II',icon,16)==(180,180)
    assert icon[25]==2, 'Icon must use opaque RGB'
+   # Read the first pixel of the first row. Every PNG filter predicts zero
+   # at that position, so this check is independent of PNG compression/filter.
+   cursor=8;idat=[]
+   while cursor<len(icon):
+    size=struct.unpack_from('>I',icon,cursor)[0]
+    if icon[cursor+4:cursor+8]==b'IDAT':idat.append(icon[cursor+8:cursor+8+size])
+    cursor+=size+12
+   first_pixel=zlib.decompress(b''.join(idat))[1:4]
+   expected=bytes.fromhex('e17c24') if path.name.startswith('Hello') else bytes([40,140,210])
+   assert first_pixel==expected, ('Project icon / explicit override mismatch',path.name,first_pixel)
    binary=z.read(prefix+'Game')
    assert binary==original
    assert stat.S_IMODE(z.getinfo(prefix+'Game').external_attr>>16)==0o755
@@ -90,7 +100,7 @@ def main():
     assert info['CFBundleDisplayName']=='Hello & <2D>'
     assert info['UISupportedInterfaceOrientations']==['UIInterfaceOrientationPortrait']
    hashes.append(hashlib.sha256(binary).hexdigest());packs.append(hashlib.sha256(pack).hexdigest())
-   reports.append(dict(ipa=path.name,bytes=path.stat().st_size,macho=macho(binary),plist=info,pck_files=sorted(entries),runtime_sha256=hashes[-1],pck_sha256=packs[-1],zip_crc='passed',unix_mode='0755'))
+   reports.append(dict(ipa=path.name,bytes=path.stat().st_size,macho=macho(binary),plist=info,pck_files=sorted(entries),runtime_sha256=hashes[-1],pck_sha256=packs[-1],zip_crc='passed',unix_mode='0755',icon_source='project settings' if path.name.startswith('Hello') else 'exporter override',icon_rgb_hex=first_pixel.hex()))
  assert hashes[0]==hashes[1] and packs[0]!=packs[1]
  report=dict(verified=True,shared_runtime=True,different_game_resources=True,projects=reports)
  (ROOT/'build'/report_name).write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')

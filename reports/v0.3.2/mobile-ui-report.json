@@ -1,0 +1,35 @@
+{
+  "version": "0.3.2",
+  "ui_checks": 454,
+  "passed": true,
+  "viewport_cases": [
+    "320x568",
+    "390x844",
+    "844x390",
+    "768x1024",
+    "1024x768",
+    "844x260",
+    "780x1688 @2x",
+    "1688x780 @2x"
+  ],
+  "rotation_same_instance": "passed",
+  "orientation_values": [
+    0,
+    1,
+    2
+  ],
+  "orientation_labels": [
+    "Portrait",
+    "Landscape",
+    "Device Orientation"
+  ],
+  "mobile_custom_popups": "none",
+  "inline_file_browser": "passed",
+  "saved_settings": "passed",
+  "light_theme": "passed",
+  "desktop_controls": "OptionButton + EditorFileDialog preserved",
+  "visual_preview": "Previous mobile layout preview; v0.3.2 controls checked through automated tests",
+  "actual_device_ui_test": "not performed",
+  "existing_iphone_export": "reported working by user before UI changes",
+  "project_icon_automatic_mode": "passed"
+}

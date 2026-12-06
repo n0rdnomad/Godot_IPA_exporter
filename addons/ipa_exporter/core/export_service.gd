@@ -58,13 +58,20 @@ func export_unsigned(options: Dictionary) -> Dictionary:
 	return result
 
 func _export(options: Dictionary) -> Dictionary:
+	# Keep the caller's empty icon setting as automatic, rather than persisting
+	# today's project icon path as a manual override.
+	options = options.duplicate()
 	_step(2, "Validating export settings")
 	await get_tree().process_frame
 	var reason := Metadata.validate(options)
 	if not reason.is_empty():
 		return {"error": reason}
+	var icon_source := Metadata.resolve_icon_path(str(options.get("app_icon", "")))
+	if icon_source.has("error"):
+		return icon_source
+	options.app_icon = icon_source.path
 	var host := _host_info()
-	_log("IPA Exporter 0.2.2 | OS=%s | engine=%s | backend=%s" % [host.os, Engine.get_version_info().string, host.backend])
+	_log("IPA Exporter 0.3.2 | OS=%s | engine=%s | backend=%s" % [host.os, Engine.get_version_info().string, host.backend])
 	_log("Capabilities: " + JSON.stringify(host.capabilities))
 	if host.has("error"):
 		return {"error": host.error}
@@ -108,6 +115,9 @@ func _export(options: Dictionary) -> Dictionary:
 	_log("Project: " + ProjectSettings.globalize_path("res://"))
 	_log("Output: " + output)
 	_log("Runtime: " + ProjectSettings.globalize_path(str(options.runtime_template)))
+	_log("App Icon source: " + str(icon_source.source))
+	if not str(options.app_icon).is_empty():
+		_log("App Icon: " + str(options.app_icon))
 	_log("No compilation/signing/processes. Runtime is copied; SideStore signing is a separate user step.")
 	var runtime := Runtime.new()
 	_step(8, "Checking runtime hashes and ARM64 Mach-O")

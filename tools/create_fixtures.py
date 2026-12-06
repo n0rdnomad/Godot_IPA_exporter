@@ -10,6 +10,7 @@ for name in ['hello_2d','orbit_3d']:
  (p/'project.godot').write_text('''config_version=5
 [application]
 config/name="%s"
+config/icon="res://project_icon.svg"
 run/main_scene="res://main.tscn"
 [display]
 window/size/viewport_width=640
@@ -20,6 +21,7 @@ textures/vram_compression/import_etc2_astc=true
 [editor_plugins]
 enabled=PackedStringArray("res://addons/ipa_exporter/plugin.cfg")
 ''' % name)
+ (p/'project_icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e17c24"/></svg>')
  def chunk(t,b): return struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b)&0xffffffff)
  png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',64,64,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(b'\0'+bytes([40,140,210])*64 for _ in range(64))))+chunk(b'IEND',b'')
  (p/'texture.png').write_bytes(png)

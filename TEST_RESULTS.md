@@ -1,3 +1,17 @@
+# Project icon support v0.3.2
+
+Date: 6 December 2026. Host: macOS, official Godot 4.7.2. The full `python3 tests/run_tests.py` suite completed with **ALL_CHECKS_PASSED**.
+
+An empty App Icon field now reads `application/config/icon` on every export. A manually selected icon remains an override; clearing the field or tapping **Use Project Icon** restores automatic mode. Automatic mode stays empty in saved exporter options, and neither the caller's options nor the project setting is overwritten. The log identifies the icon source and resolved path. Paths inherited from project settings pass through the same iOS sandbox validation as manual paths.
+
+The 2D fixture uses an orange SVG project icon with no exporter override; the 3D fixture has the same project icon but explicitly chooses a blue PNG. Both fixtures were exported through `native_ios` and `portable_pck`. Independent PNG inspection of all four finished IPAs confirmed the expected RGB color, 180x180 dimensions, and opaque RGB output. ZIP, ARM64 executable, plist, PCK resources, and PCK loading checks also passed under the no-process export sandbox.
+
+Additional checks cover changes to project settings without restarting, resource UID resolution, invalid/missing icons, the built-in fallback, and mobile reset-button behavior. There were **454 UI checks** and **48 swipe-input checks**. The runtime ZIP and executable are byte-identical to v0.3.1; PCK backends and IPA archive code were not changed. This revision was not tested on a physical Xogot device here.
+
+Published reports: `reports/v0.3.2/project-icon-report.json`, `verification.json`, `verification-portable.json`, `test-summary.json`, `mobile-ui-report.json`, `swipe-input-report.json`, and `runtime-privacy-report.json` in the same directory. Earlier results below describe their original versions.
+
+---
+
 # Прокрутка пальцем v0.3.1
 
 Дата: 4 декабря 2026. Проверено в официальном Godot 4.7.2 на macOS. Физический Xogot для этого исправления здесь не запускался; пользователь ранее подтвердил успешный экспорт на iPhone.

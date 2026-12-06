@@ -84,7 +84,7 @@ func _build_desktop() -> void:
 	column.add_theme_constant_override("separation", 12)
 	scroll.add_child(column)
 	var title := Label.new()
-	title.text = "Godot IPA Exporter 0.3.1"
+	title.text = "Godot IPA Exporter 0.3.2"
 	title.add_theme_font_size_override("font_size", 26)
 	column.add_child(title)
 	var description := Label.new()
@@ -150,6 +150,9 @@ func _field(grid: GridContainer, key: String, caption: String, value: String, pi
 	input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fields[key] = input
 	row.add_child(input)
+	if key == "app_icon":
+		input.placeholder_text = "Project icon (automatic)"
+		input.tooltip_text = "Leave empty to use Project Settings > Application > Config > Icon. A selected file overrides the project icon."
 	if not picker.is_empty():
 		var browse := Button.new()
 		browse.text = "Browse…"

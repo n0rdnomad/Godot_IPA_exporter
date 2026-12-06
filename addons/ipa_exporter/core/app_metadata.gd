@@ -7,6 +7,21 @@ const ORIENTATIONS := [
 	["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
 ]
 
+static func resolve_icon_path(override_path: String) -> Dictionary:
+	var path := override_path.strip_edges()
+	var source := "IPA Exporter > App Icon"
+	if path.is_empty():
+		path = str(ProjectSettings.get_setting("application/config/icon", "")).strip_edges()
+		source = "Project Settings > Application > Config > Icon"
+	if path.is_empty():
+		source = "Built-in default (no project icon configured)"
+	elif path.begins_with("uid://"):
+		var id := ResourceUID.text_to_id(path)
+		if id == ResourceUID.INVALID_ID or not ResourceUID.has_id(id):
+			return {"error": "Cannot resolve App Icon resource UID from %s: %s" % [source, path]}
+		path = ResourceUID.get_id_path(id)
+	return {"path": path, "source": source}
+
 static func validate(options: Dictionary) -> String:
 	for key in ["app_name", "bundle_identifier", "version", "build_number", "runtime_template", "output_directory"]:
 		if str(options.get(key, "")).strip_edges().is_empty():
@@ -67,7 +82,7 @@ static func icons(path: String) -> Dictionary:
 	if not path.is_empty():
 		var error := source.load(ProjectSettings.globalize_path(path))
 		if error != OK:
-			return {"error": "Cannot load App Icon: " + error_string(error)}
+			return {"error": "Cannot load App Icon '%s': %s" % [path, error_string(error)]}
 		if source.get_width() != source.get_height():
 			return {"error": "App Icon must be square."}
 	else:

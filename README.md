@@ -1,10 +1,12 @@
-# Godot IPA Exporter v0.3.1 - macOS and Xogot
+# Godot IPA Exporter v0.3.2 - macOS and Xogot
 
-[Download the ready-to-use v0.3.1 plugin](https://github.com/n0rdnomad/Godot_IPA_exporter/releases/download/v0.3.1/Godot-IPA-Exporter-v0.3.1-addon.zip) from [GitHub Releases](https://github.com/n0rdnomad/Godot_IPA_exporter/releases/tag/v0.3.1). Extract the archive into your project so that it contains `addons/ipa_exporter/`, then enable the plugin in Godot/Xogot settings. The prelinked runtime is included; Xcode is not required for export.
+[Download the ready-to-use v0.3.2 plugin](https://github.com/n0rdnomad/Godot_IPA_exporter/releases/download/v0.3.2/Godot-IPA-Exporter-v0.3.2-addon.zip) from [GitHub Releases](https://github.com/n0rdnomad/Godot_IPA_exporter/releases/tag/v0.3.2). Extract the archive into your project so that it contains `addons/ipa_exporter/`, then enable the plugin in Godot/Xogot settings. The prelinked runtime is included; Xcode is not required for export.
 
-Published, anonymized test reports are available in [reports/v0.3.1](reports/v0.3.1/), including the [runtime personal-data audit](reports/v0.3.1/runtime-privacy-report.json). Running the tests again writes local results to `build/`.
+Published, anonymized test reports are available in [reports/v0.3.2](reports/v0.3.2/), including the [runtime personal-data audit](reports/v0.3.2/runtime-privacy-report.json). Running the tests again writes local results to `build/`.
 
-Version **0.3.1** adds swipe scrolling to the Xogot mobile interface. Swipe up or down anywhere on the form, including over buttons and input fields; you do not need to grab the scrollbar. Short taps still activate buttons. The export core, resource import handling, plist generation, IPA packaging, and prelinked runtime are **unchanged**: matching SHA-256 hashes were verified for all 10 core/runtime files. macOS retains its existing form, orientation dropdown, and standard file dialog.
+Version **0.3.2** uses **Project Settings > Application > Config > Icon** automatically when the exporter's App Icon field is empty. A file selected explicitly in IPA Exporter takes priority. Tap **Use Project Icon** in Xogot, or clear the App Icon field on macOS, to return to automatic mode. The project setting is read on every export, so later icon changes are picked up without restarting. SVG and PNG icons are converted to the required opaque iOS PNG sizes. If neither setting specifies an icon, the built-in default is used; an invalid configured icon produces an error instead of silently replacing it.
+
+Version **0.3.1** added swipe scrolling to the Xogot mobile interface. Swipe up or down anywhere on the form, including over buttons and input fields; you do not need to grab the scrollbar. Short taps still activate buttons. Version 0.3.2 changes icon selection and logging; resource packing, plist generation, IPA archive handling, and the prelinked runtime remain unchanged. macOS retains its existing form, orientation dropdown, and standard file dialog.
 
 Fix **0.2.2**: the mobile packager no longer scans old Xcode build output. Root-level `build/` and `builds/`, all `DerivedData` directories, Apple app/framework/archive/project/workspace/asset-catalog bundles, and intermediate `.build` directories are excluded before resource validation. This fixes `No iOS-compatible import` errors for files such as `AppIcon60x60@2x.png` under `builds/ios/DerivedData/...`. Such an error does not require changing your game textures' compression settings. These directories remain untouched on disk; the log explains why they were skipped.
 
@@ -20,9 +22,9 @@ The user has confirmed that the previous version successfully creates IPAs direc
 
 1. Disable the old IPA Exporter in Plugins settings.
 2. Replace the **entire** `addons/ipa_exporter/` directory, including the `core/` files and prebuilt `runtime/`. Replacing only `export_service.gd` is not sufficient.
-3. Reload the project and enable the plugin. On macOS, the tab shows **Godot IPA Exporter 0.3.1**. In Xogot, the **IPA Exporter** form opens with three inline orientation buttons.
+3. Reload the project and enable the plugin. On macOS, the tab shows **Godot IPA Exporter 0.3.2**. In Xogot, the **IPA Exporter** form opens with three inline orientation buttons.
 4. In Xogot, wait for resource imports to finish. Set your project's main scene.
-5. Fill in App Name, Bundle Identifier, Version, and Build Number. The icon is optional; choose the orientation in the panel.
+5. Fill in App Name, Bundle Identifier, Version, and Build Number. Leave App Icon empty to use the project icon, or choose a file to override it. Choose the orientation in the panel.
 6. Keep Output Directory set to **`res://build`**, or tap **Use Project build Folder**.
 7. Tap **Export Unsigned IPA**.
 
@@ -64,7 +66,7 @@ The **Export Unsigned IPA** button, progress bar, and status are fixed below the
 - **Cancel** closes the browser and preserves the field's previous value.
 - Large lists load in batches through **Show More**.
 
-You can also type paths manually. **Use Included Runtime**, **Use Default Icon**, and **Use Project build Folder** restore their respective defaults. The browser does not gain permission to access additional iOS containers: the existing `res://`/`user://` boundary still applies.
+You can also type paths manually. **Use Included Runtime**, **Use Project Icon**, and **Use Project build Folder** restore their respective defaults. The browser does not gain permission to access additional iOS containers: the existing `res://`/`user://` boundary still applies.
 
 All existing `.godot/ipa_exporter.cfg` keys are preserved, including the three orientation indices, App Name, Bundle Identifier, Version, Build Number, App Icon, Runtime Template, and Output Directory. The desktop interface and saved macOS settings are preserved.
 
@@ -160,6 +162,6 @@ python3 tests/run_tests.py
 
 The suite creates real IPAs through both backends for independent 2D and 3D projects. It checks Mach-O, signature absence, ZIP CRC, plist, mode 0755, hashes, PCK/MD5, and loading of packaged scenes, GDScript, a global class, material, model, animation, audio, and an ETC2 texture. It also checks missing/incompatible imports and sandbox path boundaries. Exports run with process creation, network access, and Xcode reads blocked. The mobile host profile is explicitly supplied by the test harness; it does not emulate a physical device or constitute an on-device Xogot test.
 
-See `TEST_RESULTS.md` for the test report. Published snapshots are in [reports/v0.3.1](reports/v0.3.1/). New machine-readable results are written to `build/test-summary.json`, `build/verification.json`, and `build/verification-portable.json`. Generated IPAs are in `build/test-output/` and `build/portable-test-output/`. During mobile-backend tests, the originals are created directly in `tests/<project>/build/`.
+See `TEST_RESULTS.md` for the test report. Published snapshots are in [reports/v0.3.2](reports/v0.3.2/). New machine-readable results are written to `build/test-summary.json`, `build/verification.json`, and `build/verification-portable.json`. Generated IPAs are in `build/test-output/` and `build/portable-test-output/`. During mobile-backend tests, the originals are created directly in `tests/<project>/build/`.
 
 The addon contains only GDScript and data. `tools/prepare_runtime.py` and `tools/runtime_hooks.mm` live outside the addon and are used only for one-time runtime preparation by a maintainer with the Apple toolchain. Export never invokes them. The runtime is already prepared and does not need to be rebuilt for Xogot. The source `ios.zip`, hashes, and link command are documented in `addons/ipa_exporter/runtime/provenance.json`. Project source is MIT-licensed; component notices are included in the runtime and every exported app.

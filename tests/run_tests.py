@@ -28,6 +28,7 @@ def run(command,log,expected=None):
  return output
 run([GODOT,'--headless','--editor','--path',str(ROOT),'--script','tests/check_panel_layout.gd'],'panel-layout.log','PANEL_LAYOUT_CHECKS_OK')
 run([GODOT,'--headless','--editor','--path',str(ROOT),'--script','tests/check_project_filters.gd'],'project-filters.log','PROJECT_FILTER_CHECKS_OK')
+run([GODOT,'--headless','--editor','--path',str(ROOT),'--script','tests/check_project_icon.gd'],'project-icon.log','PROJECT_ICON_CHECKS_OK')
 run([GODOT,'--headless','--editor','--path',str(ROOT),'--script','tests/check_mobile_ui.gd'],'mobile-ui.log','MOBILE_UI_CHECKS_OK')
 run([GODOT,'--headless','--editor','--path',str(ROOT),'--script','tests/check_swipe_scroll.gd'],'swipe-input.log','SWIPE_INPUT_CHECKS_OK')
 run([sys.executable,'tools/create_fixtures.py'],'fixtures.log')

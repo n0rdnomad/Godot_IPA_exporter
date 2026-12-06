@@ -69,7 +69,9 @@ func _ready() -> void:
 	display.add_child(orientation_hint)
 	var files := _card("Files & Output")
 	_field(files, "app_icon", "App Icon", "", "icon")
-	var clear_icon := _button("Use Default Icon")
+	fields.app_icon.placeholder_text = "Project icon (automatic)"
+	fields.app_icon.tooltip_text = "Leave empty to use Project Settings > Application > Config > Icon. A selected file overrides the project icon."
+	var clear_icon := _button("Use Project Icon")
 	clear_icon.pressed.connect(func(): fields.app_icon.text = "")
 	_field_boxes.app_icon.add_child(clear_icon)
 	_field(files, "runtime_template", "Runtime Template", str(_defaults.get("runtime_template", "")), "runtime")

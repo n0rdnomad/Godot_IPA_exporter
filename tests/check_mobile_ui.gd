@@ -112,6 +112,13 @@ func _run() -> void:
 	mobile._browse("app_icon", "icon")
 	await _frames()
 	_check(not picker._items.is_empty(), "Icon picker did not find project icons")
+	var reset_icon_found := false
+	for child in mobile._mobile_view._field_boxes.app_icon.get_children():
+		if child is Button and child.text == "Use Project Icon":
+			reset_icon_found = true
+			child.pressed.emit()
+	_check(reset_icon_found, "Project icon reset button missing")
+	_check(mobile.fields.app_icon.text.is_empty() and mobile.collect_options().app_icon.is_empty(), "Project icon reset must preserve automatic mode")
 	for item in picker._items:
 		if not item.directory:
 			_check(str(item.path).get_extension() in ["png", "jpg", "jpeg", "webp", "svg"], "Icon filter exposed an unsupported file")
@@ -136,6 +143,7 @@ func _run() -> void:
 	await _frames()
 	_check(desktop.orientation is OptionButton and desktop.dialog is EditorFileDialog, "Desktop controls were replaced")
 	_check(desktop.orientation.item_count == 3, "Desktop orientation items changed")
+	_check(desktop.fields.app_icon.placeholder_text == "Project icon (automatic)", "Desktop automatic icon hint missing")
 	surface.remove_child(desktop)
 	desktop.queue_free()
 	surface.queue_free()

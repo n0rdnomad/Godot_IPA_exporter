@@ -17,15 +17,18 @@ func _run() -> void:
 	var name: String = ProjectSettings.get_setting("application/config/name")
 	var output: String = args[0]
 	var old_orientation: Variant = ProjectSettings.get_setting("display/window/handheld/orientation")
+	var project_icon: Variant = ProjectSettings.get_setting("application/config/icon")
 	var options := {
 		"app_name": "Hello & <2D>" if name == "hello_2d" else "Orbit 3D",
 		"bundle_identifier": "org.godotipa." + name.replace("_", ""),
 		"version": "1.2.3", "build_number": "7", "orientation": 0 if name == "hello_2d" else 1,
-		"app_icon": "res://texture.png", "runtime_template": service.DEFAULT_RUNTIME,
+		"app_icon": "" if name == "hello_2d" else "res://texture.png", "runtime_template": service.DEFAULT_RUNTIME,
 		"output_directory": output
 	}
 	var result: Dictionary = await service.export_unsigned(options)
 	assert(ProjectSettings.get_setting("display/window/handheld/orientation") == old_orientation)
+	assert(ProjectSettings.get_setting("application/config/icon") == project_icon)
+	assert(options.app_icon == ("" if name == "hello_2d" else "res://texture.png"))
 	if result.has("error"):
 		push_error(result.error)
 		quit(1)
