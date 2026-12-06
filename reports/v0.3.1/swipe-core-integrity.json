@@ -1,0 +1,45 @@
+{
+  "unchanged": true,
+  "files": {
+    "addons/ipa_exporter/core/portable_resources.gd": {
+      "before": "7b3b83042d2f263b83f312666965ef85a6c92546a28a2e79f21e78d5df592a92",
+      "after": "7b3b83042d2f263b83f312666965ef85a6c92546a28a2e79f21e78d5df592a92"
+    },
+    "addons/ipa_exporter/core/app_metadata.gd": {
+      "before": "569ee634c7ab2214db133d95d80b8b97a2b7efc4e6cfff5b469202ae1a37df74",
+      "after": "569ee634c7ab2214db133d95d80b8b97a2b7efc4e6cfff5b469202ae1a37df74"
+    },
+    "addons/ipa_exporter/core/export_service.gd": {
+      "before": "0ed680063f76d5c06a10e6ba89241a9d1b403e06152cdf1bcbb37477794bba30",
+      "after": "0ed680063f76d5c06a10e6ba89241a9d1b403e06152cdf1bcbb37477794bba30"
+    },
+    "addons/ipa_exporter/core/resource_filter.gd": {
+      "before": "1557560f09a5bbbc20b5f633a340b0e6b27f2a89c49db505b2a59c89a9973ffb",
+      "after": "1557560f09a5bbbc20b5f633a340b0e6b27f2a89c49db505b2a59c89a9973ffb"
+    },
+    "addons/ipa_exporter/core/host_environment.gd": {
+      "before": "954a431ace8e4b4ec6a647da95f518617f2fb07b20ea725bb4879bb633f077a2",
+      "after": "954a431ace8e4b4ec6a647da95f518617f2fb07b20ea725bb4879bb633f077a2"
+    },
+    "addons/ipa_exporter/core/project_files.gd": {
+      "before": "94ad82dbc6d6389524089406c04a9254d21e35c2317c7901ae35e1cee7b74829",
+      "after": "94ad82dbc6d6389524089406c04a9254d21e35c2317c7901ae35e1cee7b74829"
+    },
+    "addons/ipa_exporter/core/ipa_archive.gd": {
+      "before": "70f478af6d853207fec4e021d4c28df4a629575fe9b93e2d67b6e2ce2b423884",
+      "after": "70f478af6d853207fec4e021d4c28df4a629575fe9b93e2d67b6e2ce2b423884"
+    },
+    "addons/ipa_exporter/core/ios_resources.gd": {
+      "before": "1a52efde77af5bf7d0ac528b8c16df422ad903317f1c882b03b5e3b7a2c030ff",
+      "after": "1a52efde77af5bf7d0ac528b8c16df422ad903317f1c882b03b5e3b7a2c030ff"
+    },
+    "addons/ipa_exporter/core/runtime_template.gd": {
+      "before": "a75db558e664bd2d16c4482ba9005efc44e56acc4ba9e443dc096a555af794ee",
+      "after": "a75db558e664bd2d16c4482ba9005efc44e56acc4ba9e443dc096a555af794ee"
+    },
+    "addons/ipa_exporter/runtime/godot-4.7.2-ios-arm64.runtime.zip": {
+      "before": "c1ada20f674395192d804d16bc3e088837caabe185d93067b6f4c7dc590b11d1",
+      "after": "c1ada20f674395192d804d16bc3e088837caabe185d93067b6f4c7dc590b11d1"
+    }
+  }
+}

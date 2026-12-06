@@ -1,0 +1,21 @@
+{
+  "plugin_version": "0.2.1",
+  "gui_export": "passed",
+  "ipa": "${PROJECT_DIR}/tests/hello_2d/build/hello_2d-1.0.0-21-unsigned.ipa",
+  "bytes": 24426565,
+  "macho": {
+    "architecture": "arm64",
+    "platform": "iOS device",
+    "filetype": "MH_EXECUTE",
+    "signed": false,
+    "minimum_os": "16.0",
+    "system_dependencies": 49
+  },
+  "zip_crc": "passed",
+  "plist": "passed",
+  "pck_md5": "passed",
+  "pck_files": 13,
+  "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec",
+  "pck_resource_load": "passed",
+  "orientation": "Sensor (6)"
+}

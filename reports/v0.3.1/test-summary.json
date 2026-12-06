@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "godot": "/Applications/Godot.app/Contents/MacOS/Godot",
+  "sandbox": {
+    "process_fork": "denied",
+    "other_executables": "denied",
+    "network": "denied",
+    "xcode_reads": "denied",
+    "negative_control": "passed"
+  },
+  "core_checks": "passed",
+  "ipa_verification": "passed",
+  "pck_resource_loads": [
+    "hello_2d",
+    "orbit_3d"
+  ],
+  "addon_process_api_audit": "passed",
+  "portable_backend_exports": [
+    "hello_2d",
+    "orbit_3d"
+  ],
+  "portable_backend_host": "macOS with explicit iOS capability test harness",
+  "actual_xogot_device_test": "not performed",
+  "panel_container_layout": "passed",
+  "old_apple_build_exclusions": "passed",
+  "real_game_asset_retention": "passed",
+  "mobile_ui_layout_and_controls": "passed",
+  "mobile_swipe_input_pipeline": "passed: 48 checks, scales 1x and 2x",
+  "export_core_and_runtime_unchanged": true
+}

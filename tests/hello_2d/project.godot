@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="hello_2d"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=480
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+[editor_plugins]
+enabled=PackedStringArray("res://addons/ipa_exporter/plugin.cfg")

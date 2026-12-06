@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "issues": [],
+  "scope": "Static contents of runtime ZIP, preparation metadata and existing fixture IPAs; no Apple account or Keychain access",
+  "runtime_zip_sha256": "c1ada20f674395192d804d16bc3e088837caabe185d93067b6f4c7dc590b11d1",
+  "executable_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec",
+  "signature_load_command": false,
+  "dwarf_debug_sections": [],
+  "stabs_debug_symbols": 0,
+  "system_dependencies": 49,
+  "patterns": {
+    "macos_home_paths": 0,
+    "linux_home_paths": 0,
+    "apple_team_entitlement": 0,
+    "application_identifier_entitlement": 0,
+    "keychain_group_entitlement": 0,
+    "apple_signing_identity": 0,
+    "apple_authkey_filename": 0,
+    "complete_pem_private_key": 0
+  },
+  "upstream_email_addresses_only": true,
+  "upstream_email_address_count": 3,
+  "public_pem_parser_delimiters": 7,
+  "provenance_personal_paths_removed": true,
+  "fixture_ipas": [
+    {
+      "file": "test-output/Hello & _2D_-1.2.3-7-unsigned.ipa",
+      "same_runtime": true,
+      "provisioning_or_signature_files": false,
+      "provenance_included": false
+    },
+    {
+      "file": "test-output/Orbit 3D-1.2.3-7-unsigned.ipa",
+      "same_runtime": true,
+      "provisioning_or_signature_files": false,
+      "provenance_included": false
+    },
+    {
+      "file": "portable-test-output/Hello & _2D_-1.2.3-7-unsigned.ipa",
+      "same_runtime": true,
+      "provisioning_or_signature_files": false,
+      "provenance_included": false
+    },
+    {
+      "file": "portable-test-output/Orbit 3D-1.2.3-7-unsigned.ipa",
+      "same_runtime": true,
+      "provisioning_or_signature_files": false,
+      "provenance_included": false
+    }
+  ],
+  "unrelated_observation": "PrivacyInfo.xcprivacy is the original Godot template with unresolved $priv_* placeholders; not personal data, unchanged in this audit.",
+  "limits": "Pattern checks cannot prove absence of arbitrarily encoded secrets; no user game resources, account stores, or later SideStore signatures were audited."
+}

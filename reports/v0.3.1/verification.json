@@ -1,0 +1,197 @@
+{
+  "verified": true,
+  "shared_runtime": true,
+  "different_game_resources": true,
+  "projects": [
+    {
+      "ipa": "Hello & _2D_-1.2.3-7-unsigned.ipa",
+      "bytes": 24423468,
+      "macho": {
+        "architecture": "arm64",
+        "platform": "iOS device",
+        "filetype": "MH_EXECUTE",
+        "signed": false,
+        "minimum_os": "16.0",
+        "system_dependencies": 49
+      },
+      "plist": {
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleDisplayName": "Hello & <2D>",
+        "CFBundleName": "Hello & <2D>",
+        "CFBundleExecutable": "Game",
+        "CFBundleIdentifier": "org.godotipa.hello2d",
+        "CFBundleInfoDictionaryVersion": "6.0",
+        "CFBundlePackageType": "APPL",
+        "CFBundleShortVersionString": "1.2.3",
+        "CFBundleVersion": "7",
+        "MinimumOSVersion": "16.0",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneOS"
+        ],
+        "LSRequiresIPhoneOS": true,
+        "UIDeviceFamily": [
+          1,
+          2
+        ],
+        "UIRequiredDeviceCapabilities": [
+          "arm64"
+        ],
+        "UIStatusBarHidden": true,
+        "UIRequiresFullScreen": true,
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "ITSAppUsesNonExemptEncryption": false,
+        "UILaunchScreen": {},
+        "UIApplicationSceneManifest": {
+          "UIApplicationSupportsMultipleScenes": false,
+          "UISceneConfigurations": {
+            "UIWindowSceneSessionRoleApplication": [
+              {
+                "UISceneConfigurationName": "Default Configuration"
+              }
+            ]
+          }
+        },
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait"
+        ],
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait"
+        ],
+        "CFBundleIcons": {
+          "CFBundlePrimaryIcon": {
+            "CFBundleIconFiles": [
+              "Icon60"
+            ],
+            "UIPrerenderedIcon": false
+          }
+        },
+        "CFBundleIcons~ipad": {
+          "CFBundlePrimaryIcon": {
+            "CFBundleIconFiles": [
+              "Icon76",
+              "Icon83.5"
+            ],
+            "UIPrerenderedIcon": false
+          }
+        }
+      },
+      "pck_files": [
+        "res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn",
+        "res://.godot/global_script_class_cache.cfg",
+        "res://.godot/imported/texture.png-77dc6ecaf884a35cd9dbaf886cacc46d.ctex",
+        "res://.godot/imported/tone.wav-91cecd10f58bba9bf15f5a0918598b4c.sample",
+        "res://.godot/uid_cache.bin",
+        "res://assets/buildings/keep.txt",
+        "res://counter.gd.remap",
+        "res://counter.gdc",
+        "res://main.gd.remap",
+        "res://main.gdc",
+        "res://main.tscn.remap",
+        "res://project.binary",
+        "res://texture.png.import",
+        "res://tone.wav.import"
+      ],
+      "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec",
+      "pck_sha256": "9a2cf064e425f1807e727630db5dcb0e8ce9b93d7958608f4bacc706558c7319",
+      "zip_crc": "passed",
+      "unix_mode": "0755"
+    },
+    {
+      "ipa": "Orbit 3D-1.2.3-7-unsigned.ipa",
+      "bytes": 24426425,
+      "macho": {
+        "architecture": "arm64",
+        "platform": "iOS device",
+        "filetype": "MH_EXECUTE",
+        "signed": false,
+        "minimum_os": "16.0",
+        "system_dependencies": 49
+      },
+      "plist": {
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleDisplayName": "Orbit 3D",
+        "CFBundleName": "Orbit 3D",
+        "CFBundleExecutable": "Game",
+        "CFBundleIdentifier": "org.godotipa.orbit3d",
+        "CFBundleInfoDictionaryVersion": "6.0",
+        "CFBundlePackageType": "APPL",
+        "CFBundleShortVersionString": "1.2.3",
+        "CFBundleVersion": "7",
+        "MinimumOSVersion": "16.0",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneOS"
+        ],
+        "LSRequiresIPhoneOS": true,
+        "UIDeviceFamily": [
+          1,
+          2
+        ],
+        "UIRequiredDeviceCapabilities": [
+          "arm64"
+        ],
+        "UIStatusBarHidden": true,
+        "UIRequiresFullScreen": true,
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "ITSAppUsesNonExemptEncryption": false,
+        "UILaunchScreen": {},
+        "UIApplicationSceneManifest": {
+          "UIApplicationSupportsMultipleScenes": false,
+          "UISceneConfigurations": {
+            "UIWindowSceneSessionRoleApplication": [
+              {
+                "UISceneConfigurationName": "Default Configuration"
+              }
+            ]
+          }
+        },
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "CFBundleIcons": {
+          "CFBundlePrimaryIcon": {
+            "CFBundleIconFiles": [
+              "Icon60"
+            ],
+            "UIPrerenderedIcon": false
+          }
+        },
+        "CFBundleIcons~ipad": {
+          "CFBundlePrimaryIcon": {
+            "CFBundleIconFiles": [
+              "Icon76",
+              "Icon83.5"
+            ],
+            "UIPrerenderedIcon": false
+          }
+        }
+      },
+      "pck_files": [
+        "res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn",
+        "res://.godot/exported/133200997/export-be36f5258cd45f4ada162677f9808d42-material.res",
+        "res://.godot/global_script_class_cache.cfg",
+        "res://.godot/imported/texture.png-77dc6ecaf884a35cd9dbaf886cacc46d.etc2.ctex",
+        "res://.godot/imported/tone.wav-91cecd10f58bba9bf15f5a0918598b4c.sample",
+        "res://.godot/imported/triangle.gltf-d6709b42ed41ac584233df9d9721d6e5.scn",
+        "res://.godot/uid_cache.bin",
+        "res://assets/buildings/keep.txt",
+        "res://main.gd.remap",
+        "res://main.gdc",
+        "res://main.tscn.remap",
+        "res://material.tres.remap",
+        "res://project.binary",
+        "res://texture.png.import",
+        "res://tone.wav.import",
+        "res://triangle.gltf.import"
+      ],
+      "runtime_sha256": "172a615c845fbac4a9be6f6f940a0451c4819d8a37ab78d044c608856658bbec",
+      "pck_sha256": "ae74fb65e126045609567ea1ccdb0032998dd7c4a7e8a2363ff809efca6cb9f8",
+      "zip_crc": "passed",
+      "unix_mode": "0755"
+    }
+  ]
+}

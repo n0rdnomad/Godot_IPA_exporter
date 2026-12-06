@@ -1,0 +1,38 @@
+.godot/
+research/ios_template/
+research/tree.json
+research/runtime_symbols.txt
+addons/ipa_exporter/runtime/Game.app/
+build/
+tests/*/.godot/
+tests/*/addons/
+*.tmp
+.DS_Store
+
+# Generated test projects, old Apple builds and local Python caches.
+builds/
+tests/*/.test/
+tests/*/native/
+tests/*/platform/
+tests/*/export_presets.cfg
+__pycache__/
+*.pyc
+
+# Keep public license notices, not downloaded upstream sources/toolchains.
+/research/*
+!/research/LICENSE.txt
+!/research/COPYRIGHT.txt
+!/research/Swift-LICENSE.txt
+!/research/MoltenVK-LICENSE.txt
+
+# Only the installable release archive is versioned here.
+/dist/*
+!/dist/Godot-IPA-Exporter-v0.3.1-addon.zip
+
+# Local credentials must never be part of the repository.
+.env
+.env.*
+*.p12
+*.pfx
+*.p8
+*.mobileprovision

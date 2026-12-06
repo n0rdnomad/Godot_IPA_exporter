@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny process-fork)
+(deny process-exec (require-not (literal "/Applications/Godot.app/Contents/MacOS/Godot")))
+(deny network*)
+(deny file-read* (subpath "/Applications/Xcode.app"))
+(deny file-read* (subpath "/Library/Developer"))
