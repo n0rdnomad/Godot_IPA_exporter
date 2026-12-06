@@ -1,6 +1,6 @@
 # Godot IPA Exporter v0.3.1 - macOS and Xogot
 
-[Download the ready-to-use v0.3.1 plugin](dist/Godot-IPA-Exporter-v0.3.1-addon.zip). Extract the archive into your project so that it contains `addons/ipa_exporter/`, then enable the plugin in Godot/Xogot settings. The prelinked runtime is included; Xcode is not required for export.
+[Download the ready-to-use v0.3.1 plugin](https://github.com/n0rdnomad/Godot_IPA_exporter/releases/download/v0.3.1/Godot-IPA-Exporter-v0.3.1-addon.zip) from [GitHub Releases](https://github.com/n0rdnomad/Godot_IPA_exporter/releases/tag/v0.3.1). Extract the archive into your project so that it contains `addons/ipa_exporter/`, then enable the plugin in Godot/Xogot settings. The prelinked runtime is included; Xcode is not required for export.
 
 Published, anonymized test reports are available in [reports/v0.3.1](reports/v0.3.1/), including the [runtime personal-data audit](reports/v0.3.1/runtime-privacy-report.json). Running the tests again writes local results to `build/`.
 

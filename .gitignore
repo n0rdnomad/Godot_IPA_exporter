@@ -25,9 +25,8 @@ __pycache__/
 !/research/Swift-LICENSE.txt
 !/research/MoltenVK-LICENSE.txt
 
-# Only the installable release archive is versioned here.
+# Release archives are built locally and distributed through GitHub Releases.
 /dist/*
-!/dist/Godot-IPA-Exporter-v0.3.1-addon.zip
 
 # Local credentials must never be part of the repository.
 .env
